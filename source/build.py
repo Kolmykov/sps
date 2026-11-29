@@ -531,9 +531,9 @@ h1,h2,h3{margin:0}
 GRAIN = "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  1 0 0 0 0'/><feComponentTransfer><feFuncR type='discrete' tableValues='0 1'/><feFuncG type='discrete' tableValues='0 1'/><feFuncB type='discrete' tableValues='0 1'/><feFuncA type='table' tableValues='1 .2 0 .2 1'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(#n)'/></svg>"
 GRAIN_URI = 'data:image/svg+xml,' + __import__('urllib.parse').parse.quote(GRAIN, safe="=:/' ")
 
-# значок вкладки: три точки из логотипа клиента, тёмные на зелёном квадрате: на тёмной вкладке тёмный фон пропадал
+# значок вкладки: три зелёные точки из логотипа клиента на прозрачном фоне (Владимир 20:34 выбрал «В»)
 _dots = re.findall(r'<path d="([^"]+)"', LOGO)[-3:]
-FAVICON = 'data:image/svg+xml,' + __import__('urllib.parse').parse.quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-26 -98 296 296'><rect x='-26' y='-98' width='296' height='296' fill='#4FBB44'/>" + ''.join(f"<path fill='#05140F' d='{d}'/>" for d in _dots) + '</svg>', safe="=:/' ")
+FAVICON = 'data:image/svg+xml,' + __import__('urllib.parse').parse.quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -78 256 256'>" + ''.join(f"<path fill='#4FBB44' d='{d}'/>" for d in _dots) + '</svg>', safe="=:/' ")
 # данные об организации для поисковика: только то, что написано на странице
 LD = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Organization', 'name': 'SPS Group', 'email': 'info@gc-sps.ru', 'telephone': '+7 (473) 240-48-49', 'areaServed': 'RU',
     'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+7 (473) 240-48-49', 'contactType': 'общие вопросы'}, {'@type': 'ContactPoint', 'telephone': '+7 (952) 958-08-45', 'contactType': 'подбор персонала'}, {'@type': 'ContactPoint', 'telephone': '+7 (960) 111-58-85', 'contactType': 'клининг и персонал'}]}, ensure_ascii=False) + '</script>'
