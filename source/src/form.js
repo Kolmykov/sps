@@ -15,8 +15,33 @@ function format(d) {
   return s;
 }
 
+// откуда пришёл посетитель: метки рекламы и yclid из адреса первой страницы визита, источник перехода
+const ATTR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'];
+function attribution() {
+  let a = null;
+  try { a = JSON.parse(sessionStorage.getItem('sps-attr') || 'null'); } catch (e) {}
+  if (!a) {
+    const q = new URLSearchParams(location.search); a = {};
+    ATTR.forEach(k => { if (q.get(k)) a[k] = q.get(k); });
+    a.referrer = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : '';
+    try { sessionStorage.setItem('sps-attr', JSON.stringify(a)); } catch (e) {}
+  }
+  return a;
+}
+// номер посетителя в Метрике: по нему SMF вернёт в Директ цель «дозвонились»
+function cookieClientId() { const m = document.cookie.match(/(?:^|; )_ym_uid=(\d+)/); return m ? m[1] : ''; }
+
 export function initForm(form) {
   if (!form) return;
+  const T0 = Math.round(performance.timeOrigin || Date.now()); // время открытия страницы
+  let t1 = 0; // первое касание формы
+  ['focusin', 'pointerdown', 'input'].forEach(ev => form.addEventListener(ev, () => { if (!t1) t1 = Date.now(); }));
+  const attr = attribution();
+  const hp = form.querySelector('[name=company_site]');
+  const H = n => form.querySelector(`input[type=hidden][name=${n}]`);
+  const ym = form.dataset.ym;
+  let cid = '';
+  if (ym && typeof window.ym === 'function') { try { window.ym(+ym, 'getClientID', id => { cid = String(id || ''); }); } catch (e) {} }
   // «Что нужно»: можно выбрать несколько вариантов, повторное нажатие снимает выбор
   const chips = [...form.querySelectorAll('.chip')];
   chips.forEach(b => b.addEventListener('click', () => {
@@ -86,7 +111,31 @@ export function initForm(form) {
     const badTel = digitsOf(tel.value).length !== 10;
     if (badTel) { ok = false; fld.classList.add('err'); tel.setAttribute('aria-invalid', 'true'); msg.textContent = 'Введите телефон полностью: 10 цифр после +7'; }
     if (!cb.checked) { ok = false; consent.classList.add('err'); }
-    if (!ok) { (badTel ? tel : cb).focus(); note.classList.remove('ok'); note.textContent = cb.checked ? 'Проверьте телефон' : 'Нужно согласие на обработку персональных данных'; return; }
-    note.classList.add('ok'); note.textContent = 'Заявка отправлена. Перезвоним в рабочее время';
+    if (!ok) { (badTel ? tel : cb).focus(); note.classList.remove('ok', 'bad'); note.textContent = cb.checked ? 'Проверьте телефон' : 'Нужно согласие на обработку персональных данных'; return; }
+    // скрытые поля: направления, номер посетителя Метрики, метки рекламы, страница, время заполнения
+    H('need').value = chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.textContent.trim()).join(', ');
+    H('ym_client_id').value = cid || cookieClientId();
+    ATTR.forEach(k => { H(k).value = attr[k] || ''; });
+    H('page').value = location.origin + location.pathname;
+    H('referrer').value = attr.referrer || '';
+    H('form_ts').value = String(T0);
+    H('fill_ms').value = String(Date.now() - (t1 || T0));
+    const done = () => { note.classList.remove('bad'); note.classList.add('ok'); note.textContent = 'Заявка отправлена. Перезвоним в рабочее время'; };
+    // бот: заполнил поле-ловушку или отправил форму меньше чем через 3 секунды после открытия страницы.
+    // Ему показываем обычное «отправлено», заявка не уходит. Сервер повторяет эти проверки: боты, которые шлют запрос в обход страницы, сюда не попадают
+    const spam = hp.value.trim() ? 'trap' : (Date.now() - T0 < 3000 ? 'fast' : '');
+    if (spam) { form.dataset.spam = spam; done(); return; }
+    delete form.dataset.spam;
+    const fd = new FormData(form); fd.set('phone', '+7' + digitsOf(tel.value));
+    document.dispatchEvent(new CustomEvent('sps:lead', { detail: Object.fromEntries(fd) }));
+    if (ym && typeof window.ym === 'function') { try { window.ym(+ym, 'reachGoal', 'lead'); } catch (e) {} }
+    const url = form.dataset.endpoint;
+    if (!url) { done(); return; } // адрес приёма заявок подключит SMF
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    note.classList.remove('ok', 'bad'); note.textContent = 'Отправляем…';
+    fetch(url, { method: 'POST', body: fd })
+      .then(r => { if (!r.ok) throw new Error(r.status); done(); })
+      .catch(() => { note.classList.remove('ok'); note.classList.add('bad'); note.textContent = 'Не получилось отправить. Позвоните нам: +7 (473) 240-48-49'; })
+      .finally(() => { btn.disabled = false; });
   });
 }

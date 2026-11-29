@@ -324,8 +324,13 @@ req = (GRID(QH)
        + EY(380, 96, 'Заявка') + T(380, 128, 'Расскажите,\nкто и когда нужен', 80, 500, c='var(--hd)', tag='h2')
        + T(380, 312, 'Обязателен только телефон, остальное по желанию.', 18, c=MUT))
 CW = '(var(--W) - 80px) / 4'  # ширина колонки
-req_form = (f'<form class="form" style="margin-left:{F(380)};width:{D(1400, 380)};padding:400px 0 96px" novalidate>'
-            '<div class="frow">'
+# защита от ботов и данные для рекламы (Владимир 19:51, «делай»): поле-ловушка видно только ботам, скрытые поля несут
+# номер посетителя Метрики, метки рекламы, выбранные направления и время заполнения. data-endpoint и data-ym заполняет SMF
+HIDDEN = ('need', 'ym_client_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'page', 'referrer', 'form_ts', 'fill_ms')
+req_form = (f'<form class="form" style="margin-left:{F(380)};width:{D(1400, 380)};padding:400px 0 96px" novalidate data-endpoint="" data-ym="">'
+            '<div class="hp" aria-hidden="true"><label>Сайт компании <input type="text" name="company_site" tabindex="-1" autocomplete="off"></label></div>'
+            + ''.join(f'<input type="hidden" name="{n}">' for n in HIDDEN)
+            + '<div class="frow">'
             '<label class="fld" data-f="phone"><span class="lb">Телефон</span><span class="telw"><span class="ghost" aria-hidden="true"><i></i><b></b></span>'
             '<input class="field" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" aria-required="true" aria-describedby="phone-msg"></span>'
             '<span class="msg" id="phone-msg" role="alert"></span></label>'
@@ -474,6 +479,7 @@ h1,h2,h3{margin:0}
 .num{font-size:64px;font-weight:500;color:var(--hd);white-space:nowrap}
 .num b{font-weight:500;color:var(--green)}
 .form{position:relative;z-index:1;box-sizing:border-box}
+.hp{position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden}
 .frow{display:grid;grid-template-columns:repeat(3,1fr);align-items:start}
 .fld{display:flex;flex-direction:column;gap:12px;width:calc(100%% - 20px)}
 .lb{font-size:14px;line-height:18px;color:var(--mut);margin:0}
@@ -502,7 +508,7 @@ h1,h2,h3{margin:0}
 .consent input:focus-visible+.box{outline:2px solid var(--fg);outline-offset:2px}
 .consent.err{color:#B3261E}.consent.err .box{box-shadow:inset 0 0 0 1px #B3261E}
 .note{margin:24px 0 0;font-size:14px;line-height:18px;color:var(--mut)}
-.note.ok{color:var(--fg);font-weight:500}
+.note.ok{color:var(--fg);font-weight:500}.note.bad{color:#B3261E}
 .grain{position:fixed;inset:-96px;z-index:30;pointer-events:none;background:url("%(grain)s");opacity:.22;animation:grain 1.2s steps(1) infinite}
 @keyframes grain{0%%{transform:translate(0,0)}10%%{transform:translate(-31px,-47px)}20%%{transform:translate(-63px,12px)}30%%{transform:translate(44px,-71px)}40%%{transform:translate(-14px,66px)}50%%{transform:translate(-52px,29px)}60%%{transform:translate(70px,3px)}70%%{transform:translate(8px,51px)}80%%{transform:translate(-75px,-18px)}90%%{transform:translate(37px,33px)}100%%{transform:translate(0,0)}}
 #pass3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:10;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
