@@ -411,7 +411,7 @@ export async function createPass(opts) {
     camera.position.set(0, 0, D); camera.near = D * 0.2; camera.far = D * 3; camera.updateProjectionMatrix();
     wall.scale.set(vw * 1.4, vh * 1.4, 1);
     colX = cx;
-    const cardCenterPy = Math.max(vh * 0.54, 470);
+    const cardCenterPy = Math.max(vh * 0.54, 486); // как в кадре Figma 1440 × 900
     anchorDown = vh / 2 + 40; // точка подвеса за верхним краем окна
     anchorUp = vh / 2 + CARD_H + cardCenterPy + 200;
     return cardCenterPy;

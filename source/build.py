@@ -394,7 +394,7 @@ CSS = '''
 :root{--ease:cubic-bezier(.22,1,.36,1);--green:#4FBB44;--gfill:#4FBB44;--logo:#429C39;--crb:#7D8783}
 html,body{margin:0;background:#05140F;color:#EEEEEE}
 html{overflow-y:scroll}
-/* страница = кадр Figma 1440 × 900, уменьшенный под окно: s = min(1, ширина / 1440, высота / 900), считает скрипт в head */
+/* масштаб 1, как в Figma; только окно уже 1240 уменьшает страницу целиком вместо прокрутки вбок (скрипт в head) */
 .z .pg{zoom:var(--s)}.z body{min-width:0}
 .cap{line-height:18.2px!important}
 body{font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-width:1240px}
@@ -521,9 +521,9 @@ h1,h2,h3{margin:0}
 #pass3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:10;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
 #pass3d.on{opacity:1}.sec:focus{outline:none}
 
-#pass-poster{position:fixed;z-index:10;pointer-events:none;left:calc(max(0px, 50vw - 720px) + 40px + (min(1440px, 100vw) - 80px) / 8 - 104px);top:calc(max(54vh, 470px) - 486px);width:242px;height:auto;transition:opacity .3s var(--ease)}
+#pass-poster{position:fixed;z-index:10;pointer-events:none;left:calc(max(0px, 50vw - 720px) + 40px + (min(1440px, 100vw) - 80px) / 8 - 104px);top:calc(max(54vh, 486px) - 486px);width:242px;height:auto;transition:opacity .3s var(--ease)}
 #pass-poster.off{opacity:0}
-.z #pass-poster{left:calc(var(--cw) / 2 - 614px * var(--s));top:calc(max(54vh, 470px * var(--s)) - 486px * var(--s));width:calc(242px * var(--s))}
+.z #pass-poster{left:calc(var(--cw) / 2 - 614px * var(--s));top:calc(max(54vh, 486px * var(--s)) - 486px * var(--s));width:calc(242px * var(--s))}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}.hdr{transition:none}#pass3d,#pass-poster,.biglogo svg,.btn *,.sq,.sq *,.ar *,.lnk,.chip,.ra *,.cell::before,.cell p{transition:none!important}}
 '''
 GRAIN = "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  1 0 0 0 0'/><feComponentTransfer><feFuncR type='discrete' tableValues='0 1'/><feFuncG type='discrete' tableValues='0 1'/><feFuncB type='discrete' tableValues='0 1'/><feFuncA type='table' tableValues='1 .2 0 .2 1'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(#n)'/></svg>"
@@ -562,7 +562,7 @@ def build(mode):
         script = '<script type="module">' + js.replace('</script', '<\\/script') + '</script>'
         pre = ''
     page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){{var d=document.documentElement;if(!/[?&]capture/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('rv');setTimeout(function(){{if(!window.__rv)d.classList.remove('rv')}},3000)}}}})()</script>
-<title>SPS Group: подбор и предоставление персонала, клининг, консалтинг</title><meta name="description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><meta name="theme-color" content="#05140F"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="SPS Group"><meta property="og:title" content="SPS Group: подбор и предоставление персонала, клининг, консалтинг"><meta property="og:description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><link rel="icon" type="image/svg+xml" href="{FAVICON}">{LD}{pre}<style>{css}</style><script>(function(){{var d=document.documentElement;function z(){{var w=d.clientWidth||innerWidth,s=Math.min(1,w/1440,innerHeight/900);s=Math.round(s*1e4)/1e4;window.__s=s;d.style.setProperty('--s',s);d.style.setProperty('--cw',w+'px')}}d.classList.add('z');z();addEventListener('resize',z)}})()</script></head>
+<title>SPS Group: подбор и предоставление персонала, клининг, консалтинг</title><meta name="description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><meta name="theme-color" content="#05140F"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="SPS Group"><meta property="og:title" content="SPS Group: подбор и предоставление персонала, клининг, консалтинг"><meta property="og:description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><link rel="icon" type="image/svg+xml" href="{FAVICON}">{LD}{pre}<style>{css}</style><script>(function(){{var d=document.documentElement;function z(){{var w=d.clientWidth||innerWidth,s=Math.min(1,w/1240);s=Math.round(s*1e4)/1e4;window.__s=s;d.style.setProperty('--s',s);d.style.setProperty('--cw',w+'px')}}d.classList.add('z');z();addEventListener('resize',z)}})()</script></head>
 <body id="top">{BODY}<div class="grain" aria-hidden="true"></div><canvas id="pass3d" aria-hidden="true"></canvas>{poster}{script}</body></html>'''
     def photo_src(m):
         n = m.group(1); f = os.path.join(A, 'photo', n + '.webp')
