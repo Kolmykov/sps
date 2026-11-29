@@ -227,13 +227,15 @@ def FACTS(x, y, items):
     return f'<ul class="a cf f-{STEPV}" style="left:{F(x)};top:{y}px;width:{D(x + 300, x)}">{li}</ul>'
 if CASEV == 'a':  # фото объекта несёт раздел: вопрос белым на фото, шаги с крупными номерами и короткими фактами
     PB = 600
-    over = 'background:linear-gradient(180deg,rgba(5,20,15,0) 22%,rgba(5,20,15,.62) 58%,rgba(5,20,15,.86) 100%)'
+    # верх фото перетекает в тёмный раздел над ним (Владимир 20:30): плавная кривая без резкой границы, 186 px; низ темнеет под вопрос
+    over = ('background:linear-gradient(180deg,rgba(5,20,15,1) 0%,rgba(5,20,15,.84) 6%,rgba(5,20,15,.56) 13%,rgba(5,20,15,.26) 20%,rgba(5,20,15,.08) 26%,rgba(5,20,15,0) 31%),'
+            'linear-gradient(180deg,rgba(5,20,15,0) 22%,rgba(5,20,15,.62) 58%,rgba(5,20,15,.86) 100%)')
     BLEED = 'left:calc((var(--W) - 100cqw) / 2);width:100cqw'
     # сцена кейса (18:29 «собери сцену в кейсе»): фото объекта стоит на месте, пока раздел едет: вопрос проезжает по нему,
     # следом снизу наезжает светлый лист с шагами. Шаги появляются по одному вместе с прокруткой (src/main.js),
     # на «Результате» на пропуск бригадира ложится штамп. Фото держит position:sticky, без скриптов на прокрутке.
     def ST(i, s): return s.replace('<p class="a ', f'<p data-step="{i}" class="a ', 1).replace('<h3 class="a ', f'<h3 data-step="{i}" class="a ', 1).replace('<ul class="a ', f'<ul data-step="{i}" class="a ', 1)
-    cases = (f'<div class="a pin" style="{BLEED};top:0;height:{2 * PB}px"><div class="phb" style="position:sticky;top:0;height:{PB}px"><img src="{{{{PHOTO:panorama}}}}" alt="Распределительный центр перед сменой" loading="lazy" decoding="async"></div></div>'
+    cases = (f'<div class="a pin" style="{BLEED};top:0;height:{2 * PB}px;background:#05140F"><div class="phb" style="position:sticky;top:0;height:{PB}px"><img src="{{{{PHOTO:panorama}}}}" alt="Распределительный центр перед сменой" loading="lazy" decoding="async"></div></div>'
              + f'<i class="a phv" style="{BLEED};top:0;height:{PB}px;{over}"></i>'
              + f'<i class="a sheet" style="{BLEED};top:{PB}px;height:calc(100% - {PB}px)"></i>'
              + ''.join(VL(x, PB, PB + 640) for x in C)
