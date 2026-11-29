@@ -63,9 +63,11 @@ const canvas = document.getElementById('pass3d');
 const poster = document.getElementById('pass-poster');
 const sections = [...document.querySelectorAll('[data-pass]')];
 // центр первой колонки сетки: поля 40, колонки (ширина − 80) / 4, на 1440 это 210
+// всё в точках макета: страница уменьшена в S раз, пропуск считает в тех же точках
+const S = () => window.__s || 1;
 function colCenter() {
-  const w = document.querySelector('.sec .w'); const r = w.getBoundingClientRect();
-  return r.left + 40 + (r.width - 80) / 8;
+  const w = document.querySelector('.sec .w'); const r = w.getBoundingClientRect(); const s = S();
+  return r.left / s + 40 + (r.width / s - 80) / 8;
 }
 
 function hasWebGL() {
@@ -83,13 +85,13 @@ async function start() {
       const s = sections[i], r = s.getBoundingClientRect();
       if (r.top <= mid && r.bottom > mid) {
         const nx = sections[i + 1];
-        if (s.dataset.pass !== 'none' && nx && nx.dataset.col1 !== undefined && r.bottom + (+nx.dataset.col1) < bottom + 24) return 'none';
+        if (s.dataset.pass !== 'none' && nx && nx.dataset.col1 !== undefined && (r.bottom / S() + (+nx.dataset.col1)) < bottom + 24) return 'none';
         return s.dataset.pass;
       }
     }
     return 'none';
   };
-  const faceNow = () => faceAt(Math.max(innerHeight * 0.54, 470) + 150);
+  const faceNow = () => faceAt(Math.max(innerHeight / S() * 0.54, 470) + 150);
   const first = faceNow();
   const pass = await createPass({
     canvas, capture, face: first === 'none' ? 'novyj' : first,
