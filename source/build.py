@@ -130,21 +130,25 @@ nav = [('Услуги', '#choice'), ('Кейсы', '#cases'), ('Вакансии
 header = ('<header class="hdr"><div class="w" style="height:80px">'
           f'<a class="a logo" href="#top" style="left:40px;top:20px;width:134px;height:40px" aria-label="SPS Group, к началу страницы">{LOGO}</a>'
           f'<nav class="a nav" aria-label="Разделы страницы" style="left:{F(380)};top:31px">' + ''.join(f'<a href="{h}">{t}</a>' for t, h in nav) + '</nav>'
-          + f'<p class="a tx city" style="left:{F(1060)};top:21px">Воронеж</p>'
-          + f'<a class="a tel" href="tel:+74732404849" style="left:{F(1060)};top:41px">+7 (473) 240-48-49</a>'
+          # город не повторяем: география стоит строкой на первом экране (Алексей 29.11, 19:59)
+          + f'<a class="a tel" href="tel:+74732404849" style="left:{F(1060)};top:31px">+7 (473) 240-48-49</a>'
           + BTN(1252, 16, 148, 'Заявка', 'g', href='#request')
           + '</div></header>')
 
 # ---------- первый экран ----------
 H = 820
 hero = (GRID(H, rows=(520,))
-        # над заголовком ничего нет (Владимир 18:46: городу там не место): город стоит в шапке над телефоном, как подпись к номеру
-        + T(380, 80, 'Закроем смены, вакансии и уборку', 80, 500, c='var(--hd)', w=1000, cls='lcp', sw=True, tag='h1')
-        + T(380, 264, 'Один договор и один ответственный', 28, w=640, cls='sub')
+        # над заголовком ничего нет (Владимир 18:46). Заголовок и подзаголовок утвердил Алексей (29.11, 19:59): невыход людей —
+        # самая частая жалоба заказчиков (14 фраз из 63), из 15 конкурентов о нём пишет один. Строка географии под подзаголовком мелкая и серая
+        + T(380, 80, 'Люди выйдут на смену.\nКаждый день.', 80, 500, c='var(--hd)', w=1000, cls='lcp', sw=True, tag='h1')
+        + T(380, 264, 'Закроем смены, вакансии и уборку — один договор и один ответственный.', 28, w=640, cls='sub')
+        + T(380, 352, 'Подбор и предоставление персонала, клининг и HR-консалтинг — в Воронеже и по всей России.', 14, c=MUT, w=1020, cls='geo', sw=True)
         # низ первого экрана: два факта слева, три кнопки справа; логотипы клиентов ушли к цифре «клиентов» (Владимир 17:01: «слишком плотно»)
         + T(380, 556, '17 лет', 48, 500, c='var(--hd)') + T(380, 612, 'в найме и массовом подборе', 14, c=MUT)
-        + T(720, 560, 'Аккредитация Роструда', 14, c=MUT) + T(720, 584, '№ А006-00124-36/01014640', 18, 500)
-        + f'<a class="a lnk" href="https://rostrud.gov.ru/" target="_blank" rel="noopener" style="left:{F(720)};top:620px">Проверить в реестре</a>'
+        # номер аккредитации принадлежит ООО «Кадровая защита», а не SPS Group (Алексей 29.11): подпись называет юрлицо
+        + T(720, 556, 'Аккредитация Роструда', 14, c=MUT) + T(720, 576, 'ООО «Кадровая защита»,\nвходит в SPS Group', 14, c=MUT)
+        + T(720, 620, '№ А006-00124-36/01014640', 18, 500)
+        + f'<a class="a lnk" href="https://rostrud.gov.ru/reyestr/akkreditatsiya-chastnykh-agentstv-zanyatosti/" target="_blank" rel="noopener" style="left:{F(720)};top:656px">Проверить в реестре</a>'
         # три кнопки ведут в свои разделы и равны по весу; главное действие страницы — «Заявка» в шапке
         + BTN(1060, 556, 340, 'Подобрать персонал', 'o', 56, href='#choice', sw=True)
         + BTN(1060, 624, 340, 'Обсудить задачу', 'o', 56, href='#request', sw=True)
@@ -450,7 +454,7 @@ h1,h2,h3{margin:0}
 .lnk{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;padding-bottom:4px;border-bottom:1px solid var(--ln2);transition:border-color .2s var(--ease),color .2s var(--ease)}
 .cf{list-style:none;margin:0;padding:0;font-size:16px;color:var(--fg)}.cf li{line-height:32px}.f-dash li{position:relative;padding-left:20px}.f-dash li::before{content:'–';position:absolute;left:0;color:var(--mut)}
 .lnk::after{content:'';display:inline-block;width:13px;height:10px;margin-left:8px;vertical-align:0;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'><path d='M1 7H17M11 13L17 7L11 1' stroke='black' stroke-width='2' stroke-linecap='square' fill='none'/></svg>") no-repeat center/contain;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'><path d='M1 7H17M11 13L17 7L11 1' stroke='black' stroke-width='2' stroke-linecap='square' fill='none'/></svg>") no-repeat center/contain}.rt{transform:translateX(-100%%)}.lnk:hover,.lnk:focus-visible{border-color:var(--green);color:var(--green)}.lnk::after{transition:background-color .2s var(--ease),transform .2s var(--ease)}.lnk:hover::after,.lnk:focus-visible::after{transform:rotate(-45deg)}
-@media (max-height:800px){#hero .lcp{font-size:64px!important;top:72px!important}#hero .sub{top:220px!important;font-size:24px!important}}
+@media (max-height:800px){#hero .lcp{font-size:64px!important;top:64px!important}#hero .sub{top:208px!important;font-size:24px!important}#hero .geo{top:279px!important}}
 .logo-ph{box-shadow:inset 0 0 0 1px var(--ln2);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--mut)}
 /* ячейка-кнопка: заливка въезжает слева и уезжает обратно влево, текст меняет цвет и отходит от линии */
 .cell{z-index:1;cursor:pointer;outline:none;color:var(--fg)}
@@ -554,7 +558,7 @@ def build(mode):
         script = '<script type="module">' + js.replace('</script', '<\\/script') + '</script>'
         pre = ''
     page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){{var d=document.documentElement;if(!/[?&]capture/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('rv');setTimeout(function(){{if(!window.__rv)d.classList.remove('rv')}},3000)}}}})()</script>
-<title>SPS Group: подбор и предоставление персонала, клининг, консалтинг</title><meta name="description" content="Закроем смены, вакансии и уборку по одному договору. 17 лет в найме и массовом подборе, аккредитация Роструда. Воронеж и вся Россия."><meta name="theme-color" content="#05140F"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="SPS Group"><meta property="og:title" content="SPS Group: подбор и предоставление персонала, клининг, консалтинг"><meta property="og:description" content="Закроем смены, вакансии и уборку по одному договору. 17 лет в найме и массовом подборе, аккредитация Роструда. Воронеж и вся Россия."><link rel="icon" type="image/svg+xml" href="{FAVICON}">{LD}{pre}<style>{css}</style></head>
+<title>SPS Group: подбор и предоставление персонала, клининг, консалтинг</title><meta name="description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><meta name="theme-color" content="#05140F"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="SPS Group"><meta property="og:title" content="SPS Group: подбор и предоставление персонала, клининг, консалтинг"><meta property="og:description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><link rel="icon" type="image/svg+xml" href="{FAVICON}">{LD}{pre}<style>{css}</style></head>
 <body id="top">{BODY}<div class="grain" aria-hidden="true"></div><canvas id="pass3d" aria-hidden="true"></canvas>{poster}{script}</body></html>'''
     def photo_src(m):
         n = m.group(1); f = os.path.join(A, 'photo', n + '.webp')
