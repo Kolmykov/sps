@@ -251,8 +251,8 @@ if CASEV == 'a':  # фото объекта несёт раздел: вопро�
             out += (ST(i, T(380, top + 32, f'{n} / {lab}', 14, c=MUT)) + ST(i, T(380, top + 58, head, 28, 500, c='var(--hd)', w=320, sw=True, tag='h3'))
                     + ST(i, T(720, top + 64, fact, 18, w=680, sw=True)) + HL(top + RHC, 380, 1440))
         y = PB + 3 * RHC
-        return (out + T(380, y + 48, 'Результат', 14, c=MUT, attrs='data-result') + T(380, y + 80, RES, 36, 500, c='var(--hd)', w=1000, sw=True)
-                + case_tail(y + 214))
+        return (out + T(380, y + 33, 'Результат', 14, c=MUT, attrs='data-result') + T(380, y + 65, RES, 36, 500, c='var(--hd)', w=1000, sw=True)
+                + case_tail(y + 181))
     cases = (f'<div class="a pin" style="{BLEED};top:0;height:{2 * PB}px;background:#05140F"><div class="phb" style="position:sticky;top:0;height:{PB}px"><img src="{{{{PHOTO:panorama}}}}" alt="Распределительный центр перед сменой" loading="lazy" decoding="async"></div></div>'
              + f'<i class="a phv" style="{BLEED};top:0;height:{PB}px;{over}"></i>'
              + f'<i class="a sheet" style="{BLEED};top:{PB}px;height:calc(100% - {PB}px)"></i>'
