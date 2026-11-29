@@ -91,7 +91,7 @@ async function start() {
     }
     return 'none';
   };
-  const faceNow = () => faceAt(Math.max(innerHeight / S() * 0.54, 470) + 150);
+  const faceNow = () => faceAt(Math.max(innerHeight / S() * 0.54, 486) + 150);
   const first = faceNow();
   const pass = await createPass({
     canvas, capture, face: first === 'none' ? 'novyj' : first,
