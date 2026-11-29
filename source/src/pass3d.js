@@ -280,6 +280,7 @@ function printGeometry(shape) {
   return g;
 }
 
+const S = () => window.__s || 1; // масштаб страницы: окно / кадр Figma
 export async function createPass(opts) {
   const { canvas, capture = false, onFirstFrame } = opts;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -402,7 +403,8 @@ export async function createPass(opts) {
   function toWorld(px, py) { return new Vector3(px - vw / 2, vh / 2 - py, 0); }
 
   function layout(cx) {
-    vw = innerWidth; vh = innerHeight;
+    vw = innerWidth / S(); vh = innerHeight / S();
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2) * S());
     renderer.setSize(vw, vh, false); scis.on = false; // размер сменился: следующий кадр рисуем целиком
     camera.aspect = vw / vh;
     const D = (vh / 2) / Math.tan((camera.fov / 2) * Math.PI / 180);
@@ -622,16 +624,17 @@ export async function createPass(opts) {
     if (now - lastPush < 320 || now - ptr.t > 1500) return;
     if (pick(ptr.x, ptr.y)) push(0, 0, 230);
   }
-  addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+  const P = (e) => ({ clientX: e.clientX / S(), clientY: e.clientY / S(), button: e.button, pointerType: e.pointerType, preventDefault: () => e.preventDefault() });
+  addEventListener('pointerdown', (ev) => {
+    const e = P(ev); if (e.button !== 0) return;
     const h = pick(e.clientX, e.clientY); if (!h) return;
     if (reduce) { turn(); return; } // без движения щелчок просто показывает другую сторону
     e.preventDefault(); dragging = true; down.x = e.clientX; down.y = e.clientY; down.t = performance.now();
     dragOffset.subVectors(pos[6], planePoint(e.clientX, e.clientY));
     dragTarget.copy(hit).add(dragOffset); listeners.cursor('grabbing'); wake();
   }, { passive: false });
-  addEventListener('pointermove', (e) => {
-    const now = performance.now(), dt = Math.max(8, now - ptr.t) / 1000;
+  addEventListener('pointermove', (ev) => {
+    const e = P(ev); const now = performance.now(), dt = Math.max(8, now - ptr.t) / 1000;
     if (ptr.t && now - ptr.t < 120) { ptr.vx = (e.clientX - ptr.x) / dt; ptr.vy = (e.clientY - ptr.y) / dt; } else { ptr.vx = 0; ptr.vy = 0; }
     ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = now; ptr.on = e.pointerType !== 'touch';
     if (dragging) { planePoint(e.clientX, e.clientY); dragTarget.copy(hit).add(dragOffset); dragTarget.z = 0; wake(); return; }
@@ -642,8 +645,8 @@ export async function createPass(opts) {
   });
   addEventListener('pointerleave', () => { ptr.on = false; });
   document.addEventListener('mouseleave', () => { ptr.on = false; });
-  addEventListener('pointerup', (e) => {
-    if (!dragging) return; dragging = false; listeners.cursor('grab'); wake();
+  addEventListener('pointerup', (ev) => {
+    const e = P(ev); if (!dragging) return; dragging = false; listeners.cursor('grab'); wake();
     // щелчок без перетаскивания переворачивает пропуск
     if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && performance.now() - down.t < 400) turn();
   });

@@ -140,19 +140,19 @@ H = 820
 hero = (GRID(H, rows=(520,))
         # над заголовком ничего нет (Владимир 18:46). Заголовок и подзаголовок утвердил Алексей (29.11, 19:59): невыход людей —
         # самая частая жалоба заказчиков (14 фраз из 63), из 15 конкурентов о нём пишет один. Строка географии под подзаголовком мелкая и серая
-        + T(380, 80, 'Люди выйдут на смену.\nКаждый день.', 80, 500, c='var(--hd)', w=1000, cls='lcp', sw=True, tag='h1')
-        + T(380, 264, 'Закроем смены, вакансии и уборку — один договор и один ответственный.', 28, w=640, cls='sub')
-        + T(380, 352, 'Подбор и предоставление персонала, клининг и HR-консалтинг — в Воронеже и по всей России.', 14, c=MUT, w=1020, cls='geo', sw=True)
+        + T(380, 115, 'Люди выйдут на смену\nКаждый день', 80, 500, c='var(--hd)', w=1000, cls='lcp', sw=True, tag='h1')
+        + T(380, 299, 'Закроем смены, вакансии и уборку — один договор и один ответственный', 28, w=640, cls='sub')
+        + T(380, 387, 'Подбор и предоставление персонала, клининг и HR-консалтинг — в Воронеже и по всей России', 14, c=MUT, w=1020, cls='geo', sw=True)
         # низ первого экрана: два факта слева, три кнопки справа; логотипы клиентов ушли к цифре «клиентов» (Владимир 17:01: «слишком плотно»)
         + T(380, 556, '17 лет', 48, 500, c='var(--hd)') + T(380, 612, 'в найме и массовом подборе', 14, c=MUT)
         # номер аккредитации принадлежит ООО «Кадровая защита», а не SPS Group (Алексей 29.11): подпись называет юрлицо
-        + T(720, 556, 'Аккредитация Роструда', 14, c=MUT) + T(720, 576, 'ООО «Кадровая защита»,\nвходит в SPS Group', 14, c=MUT)
-        + T(720, 620, '№ А006-00124-36/01014640', 18, 500)
-        + f'<a class="a lnk" href="https://rostrud.gov.ru/reyestr/akkreditatsiya-chastnykh-agentstv-zanyatosti/" target="_blank" rel="noopener" style="left:{F(720)};top:656px">Проверить в реестре</a>'
+        + T(720, 559, 'Аккредитация Роструда', 12, c=MUT, cls='cap') + T(720, 579, 'ООО «Кадровая защита», входит в SPS Group', 12, c=MUT, cls='cap')
+        + T(720, 607, '№ А006-00124-36/01014640', 18, 500)
+        + f'<a class="a lnk" href="https://rostrud.gov.ru/reyestr/akkreditatsiya-chastnykh-agentstv-zanyatosti/" target="_blank" rel="noopener" style="left:{F(720)};top:642px">Проверить в реестре</a>'
         # три кнопки ведут в свои разделы и равны по весу; главное действие страницы — «Заявка» в шапке
-        + BTN(1060, 556, 340, 'Подобрать персонал', 'o', 56, href='#choice', sw=True)
-        + BTN(1060, 624, 340, 'Обсудить задачу', 'o', 56, href='#request', sw=True)
-        + BTN(1060, 692, 340, 'Ищу работу', 'o', 56, href='#jobs', sw=True))
+        + BTN(1060, 563, 340, 'Подобрать персонал', 'o', 56, href='#choice', sw=True)
+        + BTN(1060, 631, 340, 'Обсудить задачу', 'o', 56, href='#request', sw=True)
+        + BTN(1060, 699, 340, 'Ищу работу', 'o', 56, href='#jobs', sw=True))
 hero = re.sub(r'top:(\d+)px', lambda m: m.group(0) if int(m.group(1)) < 480 else f'top:calc(100% - {H - int(m.group(1))}px)', hero)
 
 # ---------- «Что вам нужно?» ----------
@@ -375,9 +375,9 @@ foot += (T(40, 560, 'Юрлица группы', 14, c=MUT)
 
 # тёмные и светлые разделы чередуются: пресс-центр светлый, вакансии отдельным тёмным разделом, заявка светлая перед тёмным подвалом
 # data-col1: с какой высоты раздела в первой колонке начинается содержимое; пропуск уходит до того, как закроет его
-BODY = ('<a class="skip" href="#main">К содержанию</a>' + header
+BODY = ('<a class="skip" href="#main">К содержанию</a><div class="pg">' + header
         + '<main id="main">'
-        + sec('hero', 'clamp(620px, calc(100vh - 81px), 820px)', hero, 'novyj', 'd', cross=False, label='SPS Group')
+        + sec('hero', 819, hero, 'novyj', 'd', cross=False, label='SPS Group')
         + sec('choice', CH, choice, 'prinyat', 'l', label='Направления')
         + sec('offer', OH, offer, 'kadry', 'd', label='Предложение сезона')
         + sec('cases', KH, cases, CASE_FACE, 'l', label='Кейсы')
@@ -386,13 +386,17 @@ BODY = ('<a class="skip" href="#main">К содержанию</a>' + header
         + sec('jobs', JH, jobs, 'tvoy', 'd', label='Вакансии')
         + sec('request', f'min:{QH}', req, 'pusto', 'l', label='Заявка')
         + '</main>'
-        + sec('footer', FH, foot, 'none', 'd', label='Контакты и реквизиты', tag='footer', extra=' data-col1="0"'))
+        + sec('footer', FH, foot, 'none', 'd', label='Контакты и реквизиты', tag='footer', extra=' data-col1="0"') + '</div>')
 
 CSS = '''
 @font-face{font-family:Onest;src:url(%(cyr)s) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;src:url(%(lat)s) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--ease:cubic-bezier(.22,1,.36,1);--green:#4FBB44;--gfill:#4FBB44;--logo:#429C39;--crb:#7D8783}
 html,body{margin:0;background:#05140F;color:#EEEEEE}
+html{overflow-y:scroll}
+/* страница = кадр Figma 1440 × 900, уменьшенный под окно: s = min(1, ширина / 1440, высота / 900), считает скрипт в head */
+.z .pg{zoom:var(--s)}.z body{min-width:0}
+.cap{line-height:18.2px!important}
 body{font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-width:1240px}
 .sec,.hdr{container-type:inline-size}
 .w{--W:min(1440px,100cqw);position:relative;width:var(--W);margin:0 auto}
@@ -454,7 +458,6 @@ h1,h2,h3{margin:0}
 .lnk{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;padding-bottom:4px;border-bottom:1px solid var(--ln2);transition:border-color .2s var(--ease),color .2s var(--ease)}
 .cf{list-style:none;margin:0;padding:0;font-size:16px;color:var(--fg)}.cf li{line-height:32px}.f-dash li{position:relative;padding-left:20px}.f-dash li::before{content:'–';position:absolute;left:0;color:var(--mut)}
 .lnk::after{content:'';display:inline-block;width:13px;height:10px;margin-left:8px;vertical-align:0;background:currentColor;-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'><path d='M1 7H17M11 13L17 7L11 1' stroke='black' stroke-width='2' stroke-linecap='square' fill='none'/></svg>") no-repeat center/contain;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'><path d='M1 7H17M11 13L17 7L11 1' stroke='black' stroke-width='2' stroke-linecap='square' fill='none'/></svg>") no-repeat center/contain}.rt{transform:translateX(-100%%)}.lnk:hover,.lnk:focus-visible{border-color:var(--green);color:var(--green)}.lnk::after{transition:background-color .2s var(--ease),transform .2s var(--ease)}.lnk:hover::after,.lnk:focus-visible::after{transform:rotate(-45deg)}
-@media (max-height:800px){#hero .lcp{font-size:64px!important;top:64px!important}#hero .sub{top:208px!important;font-size:24px!important}#hero .geo{top:279px!important}}
 .logo-ph{box-shadow:inset 0 0 0 1px var(--ln2);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--mut)}
 /* ячейка-кнопка: заливка въезжает слева и уезжает обратно влево, текст меняет цвет и отходит от линии */
 .cell{z-index:1;cursor:pointer;outline:none;color:var(--fg)}
@@ -520,14 +523,15 @@ h1,h2,h3{margin:0}
 
 #pass-poster{position:fixed;z-index:10;pointer-events:none;left:calc(max(0px, 50vw - 720px) + 40px + (min(1440px, 100vw) - 80px) / 8 - 104px);top:calc(max(54vh, 470px) - 486px);width:242px;height:auto;transition:opacity .3s var(--ease)}
 #pass-poster.off{opacity:0}
+.z #pass-poster{left:calc(var(--cw) / 2 - 614px * var(--s));top:calc(max(54vh, 470px * var(--s)) - 486px * var(--s));width:calc(242px * var(--s))}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}.hdr{transition:none}#pass3d,#pass-poster,.biglogo svg,.btn *,.sq,.sq *,.ar *,.lnk,.chip,.ra *,.cell::before,.cell p{transition:none!important}}
 '''
 GRAIN = "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  1 0 0 0 0'/><feComponentTransfer><feFuncR type='discrete' tableValues='0 1'/><feFuncG type='discrete' tableValues='0 1'/><feFuncB type='discrete' tableValues='0 1'/><feFuncA type='table' tableValues='1 .2 0 .2 1'/></feComponentTransfer></filter><rect width='240' height='240' filter='url(#n)'/></svg>"
 GRAIN_URI = 'data:image/svg+xml,' + __import__('urllib.parse').parse.quote(GRAIN, safe="=:/' ")
 
-# значок вкладки: три точки из логотипа клиента на тёмном фоне страницы
+# значок вкладки: три точки из логотипа клиента, тёмные на зелёном квадрате: на тёмной вкладке тёмный фон пропадал
 _dots = re.findall(r'<path d="([^"]+)"', LOGO)[-3:]
-FAVICON = 'data:image/svg+xml,' + __import__('urllib.parse').parse.quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-26 -98 296 296'><rect x='-26' y='-98' width='296' height='296' fill='#05140F'/>" + ''.join(f"<path fill='#4FBB44' d='{d}'/>" for d in _dots) + '</svg>', safe="=:/' ")
+FAVICON = 'data:image/svg+xml,' + __import__('urllib.parse').parse.quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-26 -98 296 296'><rect x='-26' y='-98' width='296' height='296' fill='#4FBB44'/>" + ''.join(f"<path fill='#05140F' d='{d}'/>" for d in _dots) + '</svg>', safe="=:/' ")
 # данные об организации для поисковика: только то, что написано на странице
 LD = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'Organization', 'name': 'SPS Group', 'email': 'info@gc-sps.ru', 'telephone': '+7 (473) 240-48-49', 'areaServed': 'RU',
     'contactPoint': [{'@type': 'ContactPoint', 'telephone': '+7 (473) 240-48-49', 'contactType': 'общие вопросы'}, {'@type': 'ContactPoint', 'telephone': '+7 (952) 958-08-45', 'contactType': 'подбор персонала'}, {'@type': 'ContactPoint', 'telephone': '+7 (960) 111-58-85', 'contactType': 'клининг и персонал'}]}, ensure_ascii=False) + '</script>'
@@ -558,7 +562,7 @@ def build(mode):
         script = '<script type="module">' + js.replace('</script', '<\\/script') + '</script>'
         pre = ''
     page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){{var d=document.documentElement;if(!/[?&]capture/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{d.classList.add('rv');setTimeout(function(){{if(!window.__rv)d.classList.remove('rv')}},3000)}}}})()</script>
-<title>SPS Group: подбор и предоставление персонала, клининг, консалтинг</title><meta name="description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><meta name="theme-color" content="#05140F"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="SPS Group"><meta property="og:title" content="SPS Group: подбор и предоставление персонала, клининг, консалтинг"><meta property="og:description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><link rel="icon" type="image/svg+xml" href="{FAVICON}">{LD}{pre}<style>{css}</style></head>
+<title>SPS Group: подбор и предоставление персонала, клининг, консалтинг</title><meta name="description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><meta name="theme-color" content="#05140F"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="SPS Group"><meta property="og:title" content="SPS Group: подбор и предоставление персонала, клининг, консалтинг"><meta property="og:description" content="Люди выйдут на смену. Каждый день. Подбор и предоставление персонала, клининг и HR-консалтинг в Воронеже и по всей России. 17 лет в найме, аккредитация Роструда."><link rel="icon" type="image/svg+xml" href="{FAVICON}">{LD}{pre}<style>{css}</style><script>(function(){{var d=document.documentElement;function z(){{var w=d.clientWidth||innerWidth,s=Math.min(1,w/1440,innerHeight/900);s=Math.round(s*1e4)/1e4;window.__s=s;d.style.setProperty('--s',s);d.style.setProperty('--cw',w+'px')}}d.classList.add('z');z();addEventListener('resize',z)}})()</script></head>
 <body id="top">{BODY}<div class="grain" aria-hidden="true"></div><canvas id="pass3d" aria-hidden="true"></canvas>{poster}{script}</body></html>'''
     def photo_src(m):
         n = m.group(1); f = os.path.join(A, 'photo', n + '.webp')
