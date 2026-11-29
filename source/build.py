@@ -235,6 +235,24 @@ if CASEV == 'a':  # фото объекта несёт раздел: вопро�
     # следом снизу наезжает светлый лист с шагами. Шаги появляются по одному вместе с прокруткой (src/main.js),
     # на «Результате» на пропуск бригадира ложится штамп. Фото держит position:sticky, без скриптов на прокрутке.
     def ST(i, s): return s.replace('<p class="a ', f'<p data-step="{i}" class="a ', 1).replace('<h3 class="a ', f'<h3 data-step="{i}" class="a ', 1).replace('<ul class="a ', f'<ul data-step="{i}" class="a ', 1)
+    def CASE_COLS():
+        return (''.join(ST(i, T(x, PB + 40, n, 48, 500, c='var(--hd)')) + ST(i, T(x, PB + 108, lab, 14, c=MUT)) + ST(i, T(x, PB + 136, head, 24, 500, c='var(--hd)', w=300, sw=True, tag='h3'))
+                       + ST(i, FACTS(x, PB + 184, items))
+                       for i, ((x, lab, head, items), n) in enumerate(zip(STEPS_A, ('01', '02', '03'))))
+             + HL(PB + 320, 380, 1440)
+             + T(380, PB + 360, 'Результат', 14, c=MUT, attrs='data-result') + T(380, PB + 386, RES, 36, 500, c='var(--hd)', w=1000, sw=True)
+             + case_tail(PB + 520))
+    RHC = 128
+    def CASE_ROWS():  # шаги строками на линиях сетки, как весь сайт: «01 / Задача», заголовок шага, факты одной фразой
+        out = ''
+        for i, ((x, lab, head, items), n) in enumerate(zip(STEPS_A, ('01', '02', '03'))):
+            top = PB + i * RHC
+            fact = ', '.join([items[0]] + [t[0].lower() + t[1:] for t in items[1:]]).replace('sPS', 'SPS')
+            out += (ST(i, T(380, top + 32, f'{n} / {lab}', 14, c=MUT)) + ST(i, T(380, top + 58, head, 28, 500, c='var(--hd)', w=320, sw=True, tag='h3'))
+                    + ST(i, T(720, top + 64, fact, 18, w=680, sw=True)) + HL(top + RHC, 380, 1440))
+        y = PB + 3 * RHC
+        return (out + T(380, y + 48, 'Результат', 14, c=MUT, attrs='data-result') + T(380, y + 80, RES, 36, 500, c='var(--hd)', w=1000, sw=True)
+                + case_tail(y + 214))
     cases = (f'<div class="a pin" style="{BLEED};top:0;height:{2 * PB}px;background:#05140F"><div class="phb" style="position:sticky;top:0;height:{PB}px"><img src="{{{{PHOTO:panorama}}}}" alt="Распределительный центр перед сменой" loading="lazy" decoding="async"></div></div>'
              + f'<i class="a phv" style="{BLEED};top:0;height:{PB}px;{over}"></i>'
              + f'<i class="a sheet" style="{BLEED};top:{PB}px;height:calc(100% - {PB}px)"></i>'
@@ -242,14 +260,8 @@ if CASEV == 'a':  # фото объекта несёт раздел: вопро�
              + f'<p class="a ey" style="left:{AX(380)};top:{PB - 228}px;color:#fff"><b>//</b> Кейсы</p>'
              + T(1400, PB - 226, 'Предоставление персонала', 14, c='rgba(255,255,255,.86)', cls='rt')
              + T(380, PB - 188, 'Как закрыть смены на складе к началу\u00a0сезона?', 56, 500, c='#fff', w=1000, sw=True, tag='h2')
-             # шаг читается с одного взгляда: номер, что за шаг, суть одной строкой, три коротких факта строками таблицы (17:19 «гора просто текста»)
-             + ''.join(ST(i, T(x, PB + 40, n, 48, 500, c='var(--hd)')) + ST(i, T(x, PB + 108, lab, 14, c=MUT)) + ST(i, T(x, PB + 136, head, 24, 500, c='var(--hd)', w=300, sw=True, tag='h3'))
-                       + ST(i, FACTS(x, PB + 184, items))
-                       for i, ((x, lab, head, items), n) in enumerate(zip(STEPS_A, ('01', '02', '03'))))
-             + HL(PB + 320, 380, 1440)
-             + T(380, PB + 360, 'Результат', 14, c=MUT, attrs='data-result') + T(380, PB + 386, RES, 36, 500, c='var(--hd)', w=1000, sw=True)
-             + case_tail(PB + 520))
-    KH = PB + 690
+             + (CASE_COLS() if os.environ.get('CASECOLS') else CASE_ROWS()))  # 20:54 Владимир: строки
+    KH = PB + (690 if os.environ.get('CASECOLS') else 3 * RHC + 360)
 elif CASEV == 'b':  # табель смен: пустые клетки закрываются по ходу прокрутки, итог виден как полный табель
     NC = 24
     cells = ''.join(f'<i class="tc" style="transition-delay:{(i % NC) * 45 + (i // NC) * 20}ms"></i>' for i in range(NC * 2))

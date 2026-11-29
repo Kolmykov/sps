@@ -32,11 +32,11 @@ initReveal();
 // Порог у каждого шага свой: строка шагов поднялась выше него, шаг появился. Обратно не прячем.
 const stepRow = [0, 1, 2].map(i => [...document.querySelectorAll(`[data-step="${i}"]`)]);
 {
-  const AT = [0.92, 0.78, 0.64]; let shown = 0, first = true;
+  let shown = 0, first = true;
   const run = () => {
     if (shown > 2 || !stepRow[0].length) return;
-    const top = stepRow[0][0].getBoundingClientRect().top;
-    while (shown < 3 && top < innerHeight * AT[shown]) {
+    // шаги стоят строками: каждая появляется, когда её верх поднялся выше 88% окна
+    while (shown < 3 && stepRow[shown][0].getBoundingClientRect().top < innerHeight * 0.88) {
       stepRow[shown].forEach((el, j) => { el.style.setProperty('--d', j * 70 + 'ms'); el.classList.add('in'); if (first && window.__restored) el.classList.add('now'); });
       shown++;
     }
